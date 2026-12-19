@@ -1,27 +1,36 @@
 # Thaki ذكي
 
-**DFIR parser and collectors for AI coding assistants.**
+AI coding assistants now run commands on people's machines all day. Claude Code, Codex, Cursor, Copilot and the rest open shells, edit files and talk to MCP servers, and most of the time nobody is reading along.
 
-Claude Code, Codex, Cursor, Copilot, Gemini CLI and similar tools run commands, edit files and call MCP servers on a user's machine. They also record much of it. Thaki collects those records with KAPE or UAC and turns them into one UTC timeline: what was asked, what the agent ran, what came back, and which MCP servers were involved.
+So when something goes wrong on one of those machines, the question changes. It's no longer only "what did the user do?" It's also "what did the agent do, and who asked it to?"
 
-*Thaki* (ذكي) is Arabic for "smart".
+The good news is that these tools keep a lot of notes. The bad news is that the notes are scattered across JSONL files, SQLite databases and log folders, and every tool does it its own way. Thaki collects them and puts them on one timeline.
+
+*Thaki* (ذكي) means "smart" in Arabic.
 
 ![Thaki report](docs/report.png)
 
-- Reads evidence from **Windows, macOS and Linux**, and runs on all three
-- One Python file, works offline, never writes to the evidence
-- Secrets are replaced by hash tags in the output by default
-- 141 artifact types documented with their forensic value in [ARTIFACTS.md](ARTIFACTS.md)
+## What you get out of it
 
-## Contents
+Point it at a triage collection and it gives you the prompts, the commands that followed, their output, the files that changed and the MCP servers that were involved, all in UTC. There's an HTML report for a first look, CSV files for digging, and a SQLite file if you'd rather write queries.
 
-[Installation](#installation) · [Quick start](#quick-start) · [Collect with UAC](#collect-with-uac-linux-and-macos) · [Collect with KAPE](#collect-with-kape-windows) · [Disk images](#disk-images) · [Output](#output) · [Reading the results](#reading-the-results) · [Supported tools](#supported-tools) · [Limits](#limits)
+It's one Python file. It works offline, never writes to the evidence, and masks the secrets it recognises, because these transcripts are full of them.
 
-## Installation
+## Things I learned building it
 
-You need Python 3.9 or later on the analysis machine. Nothing is installed on the suspect host.
+A few of these surprised me, and they're the reason Thaki has its own collectors:
 
-**Linux and macOS**
+- **The interesting data is often in the `-wal` file.** A fresh Codex database was 4 KB. The `-wal` beside it was 675 KB and held practically everything. Collect only the `.sqlite` and you get an empty shell.
+- **OpenClaw no longer writes JSONL transcripts.** Everything moved into SQLite, so a collection that looks for `*.jsonl` comes back with nothing.
+- **Claude Code's MCP logs aren't in `.claude`.** They're in the cache folder, which is easy to miss.
+- **Warp records who ran each command**, the agent or the person. Very few tools make it that easy.
+- **Deleted doesn't always mean gone.** Older OpenClaw builds only rename a deleted session, and Gemini keeps the turns you rewind.
+
+The full list of 141 artifact types, with what each one is good for, is in [ARTIFACTS.md](ARTIFACTS.md).
+
+## Getting it running
+
+You need Python 3.9 or newer on your analysis machine. Nothing gets installed on the suspect one.
 
 ```bash
 git clone https://github.com/hexucated/thaki.git
@@ -31,7 +40,7 @@ python3 -m venv .venv
 .venv/bin/thaki --version
 ```
 
-**Windows (PowerShell)**
+On Windows it's the same idea:
 
 ```powershell
 git clone https://github.com/hexucated/thaki.git
@@ -41,198 +50,144 @@ py -m venv .venv
 .venv\Scripts\thaki --version
 ```
 
-**Offline or without installing:** copy `thaki.py` and run `python3 thaki.py`. It needs only the standard library. Two optional packages add to it:
+No internet in the lab? Copy `thaki.py` across and run it with `python3 thaki.py`. It works without any packages. You'd only miss out on compressed transcripts (`zstandard`) and some of the finer YAML parsing (`PyYAML`).
 
-| Package | Without it |
-|---|---|
-| `zstandard` | Compressed Codex transcripts and large OpenClaw records are skipped and noted in `errors.csv`, unless a `zstd` program or Python 3.14 is available |
-| `PyYAML` | YAML settings (Goose, Continue) are read by a simpler built-in reader |
-
-The examples below use `python3 thaki.py`. If you installed it, use `thaki` instead.
-
-## Quick start
+## Using it
 
 ```bash
-# a UAC archive
 python3 thaki.py parse -i uac-host-linux-20261218.tar.gz -o case01
-
-# a KAPE output folder, from a machine on Riyadh time
-python3 thaki.py parse -i D:\kape_out -o case02 --log-tz +03:00
-
-# one user's profile on a live machine
-python3 thaki.py parse -i /home/alice -o case03
 ```
 
-Open `case01/report.html` first, then `case01/errors.csv`, which lists gaps in the evidence. Use a new output folder for each run.
+That's most of it. The input can be a UAC archive, a KAPE folder, a mounted image, or someone's home folder.
 
-| Input | Supported |
-|---|---|
-| UAC archive (`.tar.gz`) or folder | Yes |
-| KAPE output folder or `.zip` | Yes |
-| Mounted disk image, or any folder | Yes |
-| Live user profile | Yes |
-| Unmounted disk image (`.E01`, `.dd`, `.vhdx`, `.vmdk`...) | Mount it first: see [Disk images](#disk-images) |
-| Memory image | No |
+I start with `report.html`, then go straight to `errors.csv`. The second one matters more than it sounds: it tells you what Thaki *couldn't* read, and a gap you don't know about is worse than a gap you do.
+
+If the suspect machine wasn't on UTC, pass its offset with `--log-tz +03:00`. Editors like VS Code and Cursor write their logs in local time.
 
 <details>
-<summary><b>All options</b></summary>
+<summary>The other options</summary>
 
-| Option | Meaning |
+| Option | What it does |
 |---|---|
-| `-i`, `--input` | One or more inputs |
-| `-o`, `--out` | Output folder |
-| `--log-tz +03:00` | UTC offset of the **suspect** machine. Editor logs use local time |
-| `--since`, `--until` | Keep only events in this UTC range |
-| `--host`, `--user` | Set the host or user name on every record |
-| `--no-redact` | Show secret values in full |
-| `--no-leads` | Skip the pattern-based leads |
-| `--no-hash` | Skip SHA-256 of source files |
-| `--no-html` | Skip `report.html` |
-| `--all-logs`, `--log-cap N` | Keep every log line; change the limit per log file |
-| `--max-file MB` | Skip files larger than this |
-| `--max-text N`, `--csv-text N` | Text kept per event, and per CSV cell |
+| `--since`, `--until` | Keeps only a UTC time range |
+| `--host`, `--user` | Sets the host or user name on every record |
+| `--no-redact` | Shows secrets in full |
+| `--no-leads` | Turns off the pattern-based leads |
+| `--no-hash`, `--no-html` | Skips SHA-256 hashing, or the HTML report |
+| `--all-logs`, `--log-cap N` | Keeps every log line, or changes the limit per file |
+| `--max-file MB` | Skips very large files |
+| `--max-text N`, `--csv-text N` | How much text to keep per event, or per CSV cell |
 
-`python3 thaki.py catalog --format md|csv|json` prints the artifact list.
+`python3 thaki.py catalog --format md` prints the artifact list (`csv` and `json` work too).
 </details>
 
-## Collect with UAC (Linux and macOS)
+## Collecting from Linux and macOS
 
-Built for [UAC](https://github.com/tclahr/uac) 3.5.0.
+Thaki comes with artifact files for [UAC](https://github.com/tclahr/uac), built against version 3.5.0. From the folder that holds `thaki/`:
 
 ```bash
-# run from the folder that contains thaki/
 git clone https://github.com/tclahr/uac.git
 cp -r thaki/collectors/uac/* uac/
 cd uac
-./uac --validate-profile profiles/thaki.yaml
 mkdir -p /mnt/usb/output
+sudo ./uac -a files/applications/ai_tools/thaki_ai_assistants.yaml,files/applications/ai_tools/thaki_ai_project_files.yaml /mnt/usb/output
 ```
 
-```bash
-# AI artifacts only: fastest
-sudo ./uac -a files/applications/ai_tools/thaki_ai_assistants.yaml,files/applications/ai_tools/thaki_ai_project_files.yaml /mnt/usb/output
+That grabs just the AI data. For processes, network and shell history as well, there's a full profile:
 
-# AI artifacts plus processes, network, shell history and SSH
+```bash
 sudo ./uac -p thaki /mnt/usb/output
 ```
 
-- Run as root, or you miss other users' data.
-- Run it from inside the `uac` folder with paths that start with `files/`. A `~` after the comma in `-a` is not expanded by the shell, and UAC then reports that the artifact does not exist.
-- The `thaki` profile reads details of every process, which can take many minutes.
-- Don't close the AI tools first. Closing them can change their databases.
+The full profile is slower than it looks. On my SIFT box, reading the details of every process took 12 minutes on its own, so don't assume it has frozen.
 
-| File | Collects |
-|---|---|
-| `thaki_ai_assistants.yaml` | Transcripts, databases with `-wal`, settings, MCP configuration and logs |
-| `thaki_ai_project_files.yaml` | Files in source folders: `CLAUDE.md`, `.mcp.json`, Aider and Crush history |
-| `thaki_ai_credentials.yaml` | Live tokens. Off by default: use only when authorised |
+Two habits worth keeping: run it as root, or you'll only see your own user's history, and leave the AI tools open, because closing them can change the databases you came for.
 
-## Collect with KAPE (Windows)
+## Collecting from Windows
 
-Copy `collectors\kape\Targets\Thaki` into `KAPE\Targets\`, then run as administrator:
+Drop `collectors\kape\Targets\Thaki` into KAPE's `Targets` folder and run:
 
 ```
 kape.exe --tsource C: --tdest D:\kape_out --target Thaki_AICodeAssistants
 ```
 
-| Target | Collects |
-|---|---|
-| `Thaki_AICodeAssistants` | Main target. Needs no other targets |
-| `Thaki_AIProjectFiles` | Files in source folders. Slow: walks whole profiles |
-| `Thaki_AICredentials` | Live tokens. Use only when authorised |
-| `Thaki_All` | All three |
+`Thaki_AIProjectFiles` also searches source folders for things like `CLAUDE.md` and `.mcp.json`. It's slow, because it walks whole profiles. `Thaki_All` runs everything, including the credentials target described below.
 
-> The KAPE targets have been tested by simulating the path matching, not yet with KAPE itself. Try them on a test machine before casework.
+To be upfront: I've checked these targets by simulating KAPE's path matching, not by running KAPE itself. Try them on a test machine first, and tell me if something doesn't land.
 
-KAPE and UAC ship some AI targets of their own. These can run beside them.
+## About credentials
+
+Files that exist only to hold tokens are kept in a separate target and a separate UAC file, and the normal collection skips them. Take them only if you're authorised to.
+
+Even then, treat every collection as sensitive. Some of the main databases hold tokens too, and masking works by pattern, so one can slip through.
 
 ## Disk images
 
-Thaki reads files, not images. Mount the image **read-only** and give Thaki the mount point. If you pass it an image by mistake, it stops and says so.
-
-**Raw image on Linux**
+Thaki reads files rather than images, so mount the image read-only first:
 
 ```bash
-fdisk -l image.dd                                   # find the start sector of the partition, e.g. 2048
+fdisk -l image.dd      # find where the partition starts, 2048 here
 sudo mkdir -p /mnt/image
 sudo mount -o ro,loop,noload,offset=$((2048*512)) image.dd /mnt/image
 sudo python3 thaki.py parse -i /mnt/image -o case01 --host SUSPECT-PC
-sudo umount /mnt/image
 ```
 
-`noload` is for ext4 and stops the journal from being replayed. For XFS use `norecovery`; for NTFS leave it out.
+`noload` is for ext4. Use `norecovery` on XFS and leave it out for NTFS. For an E01, run `ewfmount` first. On Windows, Arsenal Image Mounter or FTK Imager will give you a drive letter to point at.
 
-**E01 on Linux** (SIFT includes `ewfmount`)
+Hand it an unmounted image by mistake and it will stop and say so. An early version answered "no artifacts found", which is a dangerous thing to tell an examiner.
 
-```bash
-sudo mkdir -p /mnt/ewf
-sudo ewfmount image.E01 /mnt/ewf                    # then mount /mnt/ewf/ewf1 as above
-```
+If the user works in WSL, their agents live in a separate `ext4.vhdx` under `AppData\Local`. Mount that one too.
 
-**Windows:** mount the image with Arsenal Image Mounter or FTK Imager, then use the drive letter:
+## What's in the output folder
 
-```powershell
-python thaki.py parse -i E:\ -o case01 --host SUSPECT-PC
-```
-
-For a large image it can be quicker to collect from the mount first: `./uac -p thaki -a \!live_response/\* -m /mnt/image -s linux output/`, or KAPE with `--tsource E:`.
-
-Agents used inside **WSL** are in a separate disk file, `ext4.vhdx`, in the user's `AppData\Local`. Mount that as well. Encrypted volumes (BitLocker, LUKS, FileVault) must be unlocked first.
-
-## Output
-
-| File | Use it for |
+| File | Why you'd open it |
 |---|---|
-| `report.html` | First look: tools found, leads, MCP servers, activity with a filter |
-| `timeline.csv`, `timeline.jsonl` | Full timeline. The CSV has the `datetime`, `timestamp_desc` and `message` columns that Timesketch expects |
-| `commands.csv` | Every command, whether the agent or the user ran it, exit code and output |
-| `prompts.csv` | What was asked, and through which entry point |
-| `mcp_servers.csv`, `mcp_activity.csv` | Configured MCP servers; calls, results and server logs |
-| `sessions.csv`, `files_touched.csv` | One row per session; files read, written or snapshotted |
-| `config.csv`, `credentials.csv` | Approval modes, hooks, endpoints, accounts; where tokens are stored, never the values |
-| `leads.csv` | Pattern matches to start from, such as downloads piped to a shell, persistence, prompt injection or missing transcripts |
-| `inventory.csv` | Every artifact with SHA-256, size, time and forensic value |
-| `errors.csv` | Damaged files, missing `-wal` files and limits reached |
-| `thaki.sqlite` | All of it, for SQL |
+| `report.html` | The overview |
+| `timeline.csv`, `timeline.jsonl` | Everything in order, with the column names Timesketch expects |
+| `commands.csv` | What ran, whether the agent or the user ran it, and what came back |
+| `prompts.csv` | What was asked |
+| `mcp_servers.csv`, `mcp_activity.csv` | Which MCP servers were set up, and what they were asked to do |
+| `sessions.csv`, `files_touched.csv` | One line per conversation, and the files involved |
+| `leads.csv` | Places to start looking |
+| `config.csv`, `credentials.csv` | Approval settings, hooks and endpoints, and where tokens are stored |
+| `inventory.csv` | Every file with its SHA-256 |
+| `errors.csv` | What couldn't be read |
+| `thaki.sqlite` | All of it, ready for SQL |
 
-```bash
-sqlite3 case01/thaki.sqlite "SELECT ts, tool, user, message FROM events WHERE event_type='command_exec' AND actor='agent' ORDER BY ts"
-```
+## Before you write it in a report
 
-## Reading the results
+**"User" doesn't always mean a person.** A script can send a prompt as the user. The `origin` column shows when it came from an SDK, a scheduled job or a sub-agent.
 
-- **Check `ts_quality` before trusting a time.** `record` is the tool's own timestamp, `file-mtime` means the record had none, and `session-start` means only the start of the conversation is known.
-- **`actor=user` does not prove a person typed it.** Check `origin` for `sdk`, `exec`, `scheduled` or `subagent`.
-- **A missing transcript is a lead, not proof of deletion.** Tools expire old sessions (Claude Code after 30 days by default), and collections miss files.
-- **Leads are not verdicts.** Normal development work triggers some of them.
-- **`corroborated_by`** lists other files that hold the same fact.
-- CSV cells that start with `=`, `+`, `-` or `@` get a leading apostrophe, so evidence text cannot run as a spreadsheet formula. The JSONL keeps the stored text.
+**A missing transcript isn't proof that someone deleted it.** Claude Code clears out sessions after 30 days by default, and collections miss things.
 
-**Treat collections and output as sensitive.** They contain prompts, source code and command output. Some databases hold tokens even when the credential target is off, and redaction works by pattern, so it can miss a secret.
+**Not every time is equally good.** `ts_quality` says whether it came from the record itself or only from the file's modified date.
 
-## Supported tools
+**Leads are only leads.** Plenty of normal development work looks suspicious out of context.
 
-As of December 2026:
+And go back to the original record before you rely on anything important. Every row says which file and which line or table it came from.
 
-| How it was checked | Tools |
+## How much of this is tested
+
+These formats change constantly, so here's where things stood in December 2026:
+
+| | |
 |---|---|
-| Files written by the real program | Claude Code 2.1.352, Codex 0.179.0, Gemini CLI 0.74.1, Qwen Code 0.30.6, Copilot CLI 1.0.128, OpenCode 1.19.6, Crush 1.1.0, OpenClaw 2026.12.15 |
-| Vendor source code, with constructed test data | Warp, VS Code Copilot Chat |
-| Public documentation, with constructed test data | Cursor, Cline, Claude Desktop MCP logs, Goose, Aider |
-| Shared or generic reader, not tested on real files | Roo Code, Kilo Code, Continue, Amp, Kiro, Factory Droid, Kimi, Pi, Hermes, Zed, LM Studio, Ollama |
-| Listed, not decoded | Windsurf / Devin Desktop conversations (encrypted), Antigravity protobuf, JetBrains AI, Trae chats |
+| **Tested on files the real program wrote** | Claude Code 2.1.352, Codex 0.179.0, Gemini CLI 0.74.1, Qwen Code 0.30.6, Copilot CLI 1.0.128, OpenCode 1.19.6, Crush 1.1.0, OpenClaw 2026.12.15 |
+| **Built from the vendor's source code, tested on made-up data** | Warp, VS Code Copilot Chat |
+| **Built from public documentation, tested on made-up data** | Cursor, Cline, Claude Desktop MCP logs, Goose, Aider |
+| **Should work, but not tried on real files** | Roo Code, Kilo Code, Continue, Amp, Kiro, Factory Droid, Kimi, Pi, Hermes, Zed, LM Studio, Ollama |
+| **Found and listed, but not readable** | Windsurf / Devin Desktop chats (encrypted), Antigravity protobuf files, JetBrains AI, Trae chats |
 
-Storage formats change often. Confirm key findings in the original record, using `source_file` and `source_record`.
+## What it doesn't do
 
-## Limits
+It doesn't recover deleted SQLite rows, read memory images or look at network captures. It also can't see the vendor's side, so ask for the Claude, OpenAI, GitHub or Cursor audit logs if you can get them.
 
-- Deleted SQLite rows are not carved. Use a WAL or freelist carver as well.
-- No memory images and no network captures.
-- Vendor-side logs (Claude, OpenAI, GitHub or Cursor admin audit exports) are out of scope, but worth requesting.
-- Environment variables such as `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `QWEN_HOME` and `OPENCLAW_STATE_DIR` can move data out of the default folders that the collectors look in.
+People can also move these folders with settings like `CLAUDE_CONFIG_DIR` or `CODEX_HOME`. If a tool should be there and isn't, check that before deciding it was never used.
 
-## Contributing and licence
+## Help out
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Never attach real evidence to an issue.
+If a tool you use is missing, or a new version broke something, open an issue. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add an artifact. Please don't attach real evidence. A small fake example is perfect.
 
-[Apache License 2.0](LICENSE). Use Thaki only on systems you are authorised to examine.
+Released under the [Apache License 2.0](LICENSE). Only use it on systems you're allowed to examine.
+
+hexu ([@hexucated](https://x.com/hexucated))
