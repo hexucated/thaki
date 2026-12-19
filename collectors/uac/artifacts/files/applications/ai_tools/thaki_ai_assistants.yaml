@@ -1,0 +1,486 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# AI coding assistants: transcripts, databases, MCP configuration and logs.
+# Most entries take whole folders minus caches, because file names change often and SQLite needs its -wal file.
+# Credential files are excluded here: see thaki_ai_credentials.yaml. Databases can still contain tokens.
+# Parse with: python3 thaki.py parse -i uac-host-linux-date.tar.gz -o case
+
+version: 1.0
+artifacts:
+  -
+    description: Collect Claude Code transcripts, prompt history, settings, hooks, file history, plans, tasks and debug logs.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.claude %user_home%/.config/claude
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/plugins/cache/*", "*/plugins/repos/*", "*/plugins/marketplaces/*", "*/rm-guard/*", "*/.credentials.json", "*/auth.json", "*/oauth_creds.json", "*oauth-tokens.json", "*/credentials/*", "*/client/credentials.sqlite*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Claude Code plugin manifests, plugin hooks and plugin MCP definitions.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.claude/plugins
+    name_pattern: ["*.json", "*.jsonl"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Claude Code state file and its backups.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.claude.json*
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Claude Code MCP server logs (Linux).
+    supported_os: [linux]
+    collector: file
+    path: %user_home%/.cache/claude-cli-nodejs
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Claude Code MCP server logs (macOS).
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/Caches/claude-cli-nodejs
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Claude Code managed settings (Linux).
+    supported_os: [linux]
+    collector: file
+    path: /etc/claude-code
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+  -
+    description: Collect Claude Code managed settings (macOS).
+    supported_os: [macos]
+    collector: file
+    path: /Library/"Application Support"/ClaudeCode
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+  -
+    description: Collect Claude Desktop logs with MCP traffic (macOS).
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/Logs/Claude
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Claude Desktop MCP config, extensions and agent sessions (macOS).
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/"Application Support"/Claude
+    name_pattern: ["*.json", "*.jsonl", "*.md"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/Cache/*", "*/"Code Cache"/*", "*/GPUCache/*", "*/vm_bundles/*", "*/IndexedDB/*", "*/blob_storage/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Claude Desktop logs, MCP config, extensions and agent sessions (Linux).
+    supported_os: [linux]
+    collector: file
+    path: %user_home%/.config/Claude
+    name_pattern: ["*.json", "*.jsonl", "*.md", "*.log"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/Cache/*", "*/GPUCache/*", "*/IndexedDB/*", "*/blob_storage/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect OpenAI Codex rollouts (.jsonl and .jsonl.zst), databases with -wal, config, rules, logs and memories.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.codex
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/plugins/*", "*/.tmp/*", "*/tmp/*", "*/cache/*", "*/computer-use/*", "*/packages/*", "*/skills/.system/*", "*/worktrees/*", "*/.credentials.json", "*/auth.json", "*/oauth_creds.json", "*oauth-tokens.json", "*/credentials/*", "*/client/credentials.sqlite*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect OpenAI Codex system configuration.
+    supported_os: [linux, macos]
+    collector: file
+    path: /etc/codex
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+  -
+    description: Collect GitHub Copilot CLI events, session store, prompt history, config, hooks and logs.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.copilot
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/pkg/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Gemini CLI chats, prompt logs, checkpoints, policies and Antigravity conversations.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.gemini
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/tmp/bin/*", "*/browser_recordings/*", "*/cli-browser-profile/*", "*/antigravity-browser-profile/*", "*/.credentials.json", "*/auth.json", "*/oauth_creds.json", "*oauth-tokens.json", "*/credentials/*", "*/client/credentials.sqlite*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Gemini CLI shadow git history (pre-edit file versions).
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.gemini/history
+    file_type: [f]
+    max_file_size: 200m
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Gemini CLI system settings.
+    supported_os: [linux, macos]
+    collector: file
+    path: /etc/gemini-cli /Library/"Application Support"/GeminiCli
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+  -
+    description: Collect Qwen Code chats, usage, settings, debug logs and checkpoints.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.qwen
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/bin/*", "*/.credentials.json", "*/auth.json", "*/oauth_creds.json", "*oauth-tokens.json", "*/credentials/*", "*/client/credentials.sqlite*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect editor databases, workspace maps, MCP config and local history index from every VS Code fork (Cursor, Windsurf, Devin, Kiro, Trae, VSCodium, Antigravity).
+    supported_os: [linux]
+    collector: file
+    path: %user_home%/.config/*/User
+    name_pattern: ["state.vscdb*", "workspace.json", "mcp.json", "settings.json", "entries.json"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/workspaceStorage/*/redhat.java/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Copilot Chat sessions and pre-edit snapshots, and Cline, Roo Code, Kilo Code, Copilot, Kiro, Claude and Codex extension storage.
+    supported_os: [linux]
+    collector: file
+    path: %user_home%/.config/*/User
+    path_pattern: ["*/chatSessions/*", "*/chatEditingSessions/*", "*/emptyWindowChatSessions/*", "*/transferredChatSessions/*", "*/saoudrizwan.claude-dev/*", "*/rooveterinaryinc.roo-cline/*", "*/kilocode.kilo-code/*", "*/github.copilot-chat/*.db*", "*/kiro.kiroagent/*", "*/anthropic.claude-code/*", "*/openai.chatgpt/*"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/puppeteer/*", "*/.git/objects/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect editor logs, including extension host, agent and MCP server logs (local time).
+    supported_os: [linux]
+    collector: file
+    path: %user_home%/.config/Code/logs %user_home%/.config/"Code - Insiders"/logs %user_home%/.config/VSCodium/logs %user_home%/.config/Cursor/logs %user_home%/.config/Windsurf/logs %user_home%/.config/"Windsurf - Next"/logs %user_home%/.config/Devin/logs %user_home%/.config/Trae/logs %user_home%/.config/Kiro/logs %user_home%/.config/Antigravity/logs
+    name_pattern: ["*.log"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect editor databases, workspace maps, MCP config and local history index from every VS Code fork (Cursor, Windsurf, Devin, Kiro, Trae, VSCodium, Antigravity).
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/"Application Support"/*/User
+    name_pattern: ["state.vscdb*", "workspace.json", "mcp.json", "settings.json", "entries.json"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/workspaceStorage/*/redhat.java/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Copilot Chat sessions and pre-edit snapshots, and Cline, Roo Code, Kilo Code, Copilot, Kiro, Claude and Codex extension storage.
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/"Application Support"/*/User
+    path_pattern: ["*/chatSessions/*", "*/chatEditingSessions/*", "*/emptyWindowChatSessions/*", "*/transferredChatSessions/*", "*/saoudrizwan.claude-dev/*", "*/rooveterinaryinc.roo-cline/*", "*/kilocode.kilo-code/*", "*/github.copilot-chat/*.db*", "*/kiro.kiroagent/*", "*/anthropic.claude-code/*", "*/openai.chatgpt/*"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/puppeteer/*", "*/.git/objects/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect editor logs, including extension host, agent and MCP server logs (local time).
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/"Application Support"/Code/logs %user_home%/Library/"Application Support"/"Code - Insiders"/logs %user_home%/Library/"Application Support"/VSCodium/logs %user_home%/Library/"Application Support"/Cursor/logs %user_home%/Library/"Application Support"/Windsurf/logs %user_home%/Library/"Application Support"/"Windsurf - Next"/logs %user_home%/Library/"Application Support"/Devin/logs %user_home%/Library/"Application Support"/Trae/logs %user_home%/Library/"Application Support"/Kiro/logs %user_home%/Library/"Application Support"/Antigravity/logs
+    name_pattern: ["*.log"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect editor remote-server data when this host is the remote end of an editor session.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.vscode-server/data %user_home%/.vscode-server-insiders/data %user_home%/.cursor-server/data %user_home%/.windsurf-server/data %user_home%/.devin-server/data
+    name_pattern: ["*.vscdb*", "*.json", "*.jsonl", "*.log", "*.db*"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/CachedExtensionVSIXs/*", "*/CachedProfilesData/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect shared editor storage.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.vscode-shared %user_home%/.cursor-shared %user_home%/.windsurf-shared %user_home%/.devin-shared
+    name_pattern: ["*.vscdb*", "*.json"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Cursor agent transcripts, CLI chats, MCP cache, hooks, rules and AI tracking database.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.cursor
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/extensions/*", "*/worktrees/*", "*/plugins/cache/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Cursor and Devin system hooks.
+    supported_os: [linux, macos]
+    collector: file
+    path: /etc/cursor /etc/devin /etc/windsurf /Library/"Application Support"/Cursor/hooks.json /Library/"Application Support"/Devin/hooks.json /Library/"Application Support"/Windsurf/hooks.json
+    name_pattern: ["*.json"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+  -
+    description: Collect Windsurf and Devin Desktop Cascade conversations (encrypted), memories, hooks and MCP config.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.codeium %user_home%/.config/devin
+    name_pattern: ["*.pb", "*.json", "*.md", "*.db*", "*.sqlite*", "installation_id"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/bin/*", "*/database/*", "*/code_tracker/*", "*/language_server*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Warp database with -wal, application log and per-server MCP logs (Linux).
+    supported_os: [linux]
+    collector: file
+    path: %user_home%/.local/state/warp-terminal* %user_home%/.local/state/warp-oss* %user_home%/.config/warp-terminal*
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Warp database with -wal and MCP logs (macOS).
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/"Application Support"/dev.warp.Warp* %user_home%/Library/"Group Containers"/2BBY89MBSN.dev.warp/Library/"Application Support"
+    name_pattern: ["warp.sqlite*", "*.log*", "*.json", "*.toml"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Warp application log (macOS).
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/Logs/warp*
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Warp user config, MCP servers and workflows.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.warp %user_home%/.warp-preview
+    name_pattern: ["*.json", "*.toml", "*.yaml", "*.yml", "*.md"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect OpenClaw databases, transcripts (including .deleted and .reset), config, cron, logs, memory and skills.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.openclaw* %user_home%/.clawdbot %user_home%/.moltbot %user_home%/.moldbot
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/identity/*", "*/media/*", "*/sandboxes/*", "*/.env", "*/.credentials.json", "*/auth.json", "*/oauth_creds.json", "*oauth-tokens.json", "*/credentials/*", "*/client/credentials.sqlite*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect OpenClaw logs written to the temp folder by older builds.
+    supported_os: [linux, macos]
+    collector: file
+    path: /tmp/openclaw*
+    name_pattern: ["*.log"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+  -
+    description: Collect OpenCode and Kilo databases with -wal, logs, JSON storage and state.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.local/share/opencode %user_home%/.local/share/kilo %user_home%/.local/state/opencode %user_home%/.local/state/kilo
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/repos/*", "*/bin/*", "*/snapshot/*", "*/mcp-auth.json", "*/.credentials.json", "*/auth.json", "*/oauth_creds.json", "*oauth-tokens.json", "*/credentials/*", "*/client/credentials.sqlite*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect OpenCode and Kilo snapshots (bare git repositories with pre-edit files).
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.local/share/opencode/snapshot %user_home%/.local/share/kilo/snapshot
+    file_type: [f]
+    max_file_size: 200m
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect OpenCode, Kilo and Crush configuration, plugins and agents.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.config/opencode %user_home%/.config/kilo %user_home%/.opencode %user_home%/.config/crush %user_home%/.local/share/crush
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/bin/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Goose sessions, config and logs (Linux).
+    supported_os: [linux]
+    collector: file
+    path: %user_home%/.local/share/goose %user_home%/.local/share/Block/goose %user_home%/.config/goose %user_home%/.local/state/goose
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Goose sessions, config and logs (macOS).
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/"Application Support"/goose %user_home%/Library/"Application Support"/Block.goose %user_home%/.config/goose %user_home%/.local/share/goose %user_home%/.local/state/goose
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Continue sessions, events, config and index.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.continue
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/.utils/*", "*/types/*", "*/.migrations/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Aider history and settings from the home folder.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.aider*
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/caches/*", "*/oauth-keys.env"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Cline data folder, Amp, Factory Droid, Kimi, Pi, Hermes and Junie sessions and config.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.cline %user_home%/.local/share/amp %user_home%/.config/amp %user_home%/.factory %user_home%/.kimi %user_home%/.kimi-code %user_home%/.pi %user_home%/.hermes %user_home%/.junie
+    name_pattern: ["*.json", "*.jsonl", "*.db*", "*.sqlite*", "*.yaml", "*.toml", "*.log", "*.md"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Kiro and Amazon Q CLI sessions, config and databases.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.kiro %user_home%/.local/share/kiro-cli %user_home%/.local/share/amazon-q %user_home%/Library/"Application Support"/kiro-cli %user_home%/Library/"Application Support"/amazon-q
+    name_pattern: ["*.json", "*.jsonl", "*.sqlite3*", "*.db*", "*.md", "*.log"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/extensions/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Zed agent threads.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.local/share/zed/threads %user_home%/Library/"Application Support"/Zed/threads
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect JetBrains AI Assistant task history.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.cache/JetBrains %user_home%/Library/Caches/JetBrains %user_home%/.local/share/JetBrains
+    path_pattern: ["*/aia/*", "*/aia-task-history/*", "*/junie/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Ollama history, logs and model manifests.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.ollama %user_home%/Library/Logs/Ollama /usr/share/ollama/.ollama
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/blobs/*", "*/id_ed25519*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+  -
+    description: Collect LM Studio conversations, server logs and MCP config.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.lmstudio
+    name_pattern: ["*.json", "*.log", "*.txt"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/models/*", "*/extensions/*", "*/bin/*"]
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+    exclude_nologin_users: true

@@ -1,0 +1,38 @@
+Description: AI coding assistants - files that live inside source repositories. Slow, walks whole folders
+Author: hexu
+Version: 1.0
+Id: 11649e08-a379-5f48-a7c4-acf1f10e486f
+RecreateDirectories: true
+Targets:
+    -
+        Name: 'Profile sweep'
+        Category: AIAssistants
+        Path: C:\Users\%user%\
+        Recursive: true
+        FileMask: regex:(CLAUDE\.md|CLAUDE\.local\.md|AGENTS\.md|GEMINI\.md|QWEN\.md|\.mcp\.json|\.cursorrules|\.windsurfrules|\.clinerules|\.goosehints|copilot-instructions\.md|\.aider\..+|crush\.db.*|crush\.log|crush\.json|\.crush\.json|opencode\.jsonc?)
+        Comment: 'Agent instructions, project MCP servers, Aider history and Crush databases inside source folders'
+    -
+        Name: 'Source folder sweep'
+        Category: AIAssistants
+        Path: C:\src\
+        Recursive: true
+        FileMask: regex:(CLAUDE\.md|CLAUDE\.local\.md|AGENTS\.md|GEMINI\.md|QWEN\.md|\.mcp\.json|\.cursorrules|\.windsurfrules|\.clinerules|\.goosehints|copilot-instructions\.md|\.aider\..+|crush\.db.*|crush\.log|crush\.json|\.crush\.json|opencode\.jsonc?)
+        Comment: 'Edit or copy this entry for other code locations'
+    -
+        Name: 'Dev folder sweep'
+        Category: AIAssistants
+        Path: C:\dev\
+        Recursive: true
+        FileMask: regex:(CLAUDE\.md|CLAUDE\.local\.md|AGENTS\.md|GEMINI\.md|QWEN\.md|\.mcp\.json|\.cursorrules|\.windsurfrules|\.clinerules|\.goosehints|copilot-instructions\.md|\.aider\..+|crush\.db.*|crush\.log|crush\.json|\.crush\.json|opencode\.jsonc?)
+        Comment: 'Edit or copy this entry for other code locations'
+    -
+        Name: 'Repos sweep'
+        Category: AIAssistants
+        Path: C:\repos\
+        Recursive: true
+        FileMask: regex:(CLAUDE\.md|CLAUDE\.local\.md|AGENTS\.md|GEMINI\.md|QWEN\.md|\.mcp\.json|\.cursorrules|\.windsurfrules|\.clinerules|\.goosehints|copilot-instructions\.md|\.aider\..+|crush\.db.*|crush\.log|crush\.json|\.crush\.json|opencode\.jsonc?)
+        Comment: 'Edit or copy this entry for other code locations'
+
+# Documentation
+# Walks the whole user profile, so it takes longer than the main target.
+# Aider and Crush keep their only full history inside the project folder. Add your own code locations as extra entries.

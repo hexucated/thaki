@@ -1,0 +1,22 @@
+# Evidence and case output: never commit these
+uac-*.tar.gz
+uac-*.log
+*.zip
+*.E01
+*.dd
+*.vhdx
+case*/
+ai_case*/
+ai_output*/
+thaki.sqlite
+timeline.csv
+timeline.jsonl
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+venv/

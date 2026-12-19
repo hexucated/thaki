@@ -1,0 +1,21 @@
+Description: All Thaki targets - AI assistants, project files and credentials
+Author: hexu
+Version: 1.0
+Id: 8b25f998-6c44-5c91-adad-8ef35b0cc974
+RecreateDirectories: true
+Targets:
+    -
+        Name: Thaki_AICodeAssistants
+        Category: AIAssistants
+        Path: Thaki_AICodeAssistants.tkape
+    -
+        Name: Thaki_AIProjectFiles
+        Category: AIAssistants
+        Path: Thaki_AIProjectFiles.tkape
+    -
+        Name: Thaki_AICredentials
+        Category: AIAssistants
+        Path: Thaki_AICredentials.tkape
+
+# Documentation
+# Compound target. Run Thaki_AICodeAssistants on its own for a fast triage.

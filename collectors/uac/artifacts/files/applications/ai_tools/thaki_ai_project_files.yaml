@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# AI coding assistants: files inside repositories. Walks home and common source folders, so it takes longer.
+
+version: 1.0
+artifacts:
+  -
+    description: Collect agent instructions, project MCP servers, Aider history and Crush databases from source folders.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home% /opt /srv /var/www /workspace /workspaces
+    name_pattern: ["CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "GEMINI.md", "QWEN.md", ".mcp.json", ".cursorrules", ".windsurfrules", ".clinerules", ".goosehints", "copilot-instructions.md", ".aider*", "crush.db*", "crush.log", "crush.json", ".crush.json", "opencode.json", "opencode.jsonc"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/plugins/cache/*", "*/plugins/marketplaces/*", "*/.cache/*", "*/Library/Caches/*"]
+    max_depth: 12
+    file_type: [f]
+    max_file_size: 10g
+    ignore_date_range: true
+  -
+    description: Collect per-project agent folders.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home% /opt /srv /var/www /workspace /workspaces
+    path_pattern: ["*/.claude/settings*.json", "*/.claude/hooks/*", "*/.cursor/mcp.json", "*/.cursor/hooks.json", "*/.cursor/rules/*", "*/.vscode/mcp.json", "*/.roo/*.json", "*/.devin/*", "*/.windsurf/*", "*/.specstory/history/*"]
+    exclude_path_pattern: ["*/node_modules/*", "*/.git/*", "*/.venv/*", "*/site-packages/*", "*/__pycache__/*", "*/.cache/*", "*/Library/*"]
+    max_depth: 12
+    file_type: [f]
+    max_file_size: 20m
+    ignore_date_range: true

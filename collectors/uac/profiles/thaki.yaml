@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+
+name: thaki
+description: AI coding assistant triage collection, with process, network and shell history context.
+artifacts:
+  - live_response/process/ps.yaml
+  - live_response/process/lsof.yaml
+  - live_response/process/procfs_information.yaml
+  - live_response/network/*
+  - live_response/system/*
+  - files/applications/ai_tools/thaki_ai_assistants.yaml
+  - files/applications/ai_tools/thaki_ai_project_files.yaml
+  # Holds live tokens. Remove the leading # only when authorised.
+  # - files/applications/ai_tools/thaki_ai_credentials.yaml
+  - files/applications/git.yaml
+  - files/shell/*
+  - files/ssh/*

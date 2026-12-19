@@ -1,0 +1,1348 @@
+Description: Local AI coding assistants - transcripts, databases, MCP configuration and logs (Claude, Codex, Cursor, Copilot, Warp, Gemini, Qwen, Windsurf, OpenClaw, OpenCode and more)
+Author: hexu
+Version: 1.0
+Id: 99a13693-72f6-5319-b440-ffd05e55592f
+RecreateDirectories: true
+Targets:
+    -
+        Name: 'Claude Code - State file'
+        Category: AIAssistants
+        Path: C:\Users\%user%\
+        FileMask: '.claude.json*'
+        Comment: 'First start time, account, every project used, trust decisions, MCP servers'
+    -
+        Name: 'Claude Code - Transcripts'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\projects\
+        Recursive: true
+        Comment: 'PRIMARY. Prompts, tool calls, commands and output per session, including sub-agents'
+    -
+        Name: 'Claude Code - Root files'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\
+        FileMask: regex:(history\.jsonl|settings.*\.json|stats-cache\.json|keybindings\.json)
+        Comment: 'history.jsonl (typed prompts), settings, stats cache'
+    -
+        Name: 'Claude Code - Instructions'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\
+        FileMask: '*.md'
+        Comment: 'CLAUDE.md loaded into every session'
+    -
+        Name: 'Claude Code - File history'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\file-history\
+        Recursive: true
+        Comment: 'Copies of files from before the agent edited them'
+    -
+        Name: 'Claude Code - Shell snapshots'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\shell-snapshots\
+        Recursive: true
+        Comment: 'Aliases, functions and PATH at session start'
+    -
+        Name: 'Claude Code - Paste cache'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\paste-cache\
+        Recursive: true
+        Comment: 'Large pasted text'
+    -
+        Name: 'Claude Code - Image cache'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\image-cache\
+        Recursive: true
+        Comment: 'Pasted images'
+    -
+        Name: 'Claude Code - Todos'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\todos\
+        Recursive: true
+        Comment: 'Task lists (older versions)'
+    -
+        Name: 'Claude Code - Tasks'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\tasks\
+        Recursive: true
+        Comment: 'Task state and background output'
+    -
+        Name: 'Claude Code - Plans'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\plans\
+        Recursive: true
+        Comment: 'Plan-mode documents'
+    -
+        Name: 'Claude Code - Session registry'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\sessions\
+        Recursive: true
+        Comment: 'PID, cwd and session ID of live sessions'
+    -
+        Name: 'Claude Code - Session environment'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\session-env\
+        Recursive: true
+        Comment: 'Per-session environment'
+    -
+        Name: 'Claude Code - IDE links'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\ide\
+        Recursive: true
+        Comment: 'Connected editors'
+    -
+        Name: 'Claude Code - Debug logs'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\debug\
+        Recursive: true
+        Comment: 'API errors, hook runs, MCP failures'
+    -
+        Name: 'Claude Code - Backups'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\backups\
+        Recursive: true
+        Comment: 'Older copies of .claude.json'
+    -
+        Name: 'Claude Code - Telemetry cache'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\statsig\
+        Recursive: true
+        Comment: 'Device ID and last session'
+    -
+        Name: 'Claude Code - Hooks'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\hooks\
+        Recursive: true
+        Comment: 'Scripts run automatically: persistence location'
+    -
+        Name: 'Claude Code - Commands'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\commands\
+        Recursive: true
+        Comment: 'Custom commands'
+    -
+        Name: 'Claude Code - Skills'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\skills\
+        Recursive: true
+        Comment: 'Installed skills'
+    -
+        Name: 'Claude Code - Agents'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\agents\
+        Recursive: true
+        Comment: 'Sub-agent definitions'
+    -
+        Name: 'Claude Code - Rules'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\rules\
+        Recursive: true
+        Comment: 'Rules loaded into sessions'
+    -
+        Name: 'Claude Code - Workflows'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\workflows\
+        Recursive: true
+        Comment: 'Workflow scripts'
+    -
+        Name: 'Claude Code - Plugin manifests'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.claude\plugins\
+        Recursive: true
+        FileMask: '*.json'
+        Comment: 'Installed plugins, marketplaces, plugin hooks and MCP servers'
+    -
+        Name: 'Claude Code - MCP server logs'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\claude-cli-nodejs\
+        Recursive: true
+        Comment: 'mcp-logs-<server> folders: start, stderr, crashes, tied to session ID. Not in the .claude folder'
+    -
+        Name: 'Claude Code - Managed settings'
+        Category: AIAssistants
+        Path: C:\Program Files\ClaudeCode\
+        FileMask: '*.json'
+        Comment: 'Enterprise policy and managed MCP servers'
+    -
+        Name: 'Claude Code - Managed settings (legacy)'
+        Category: AIAssistants
+        Path: C:\ProgramData\ClaudeCode\
+        FileMask: '*.json'
+        Comment: 'Enterprise policy, older location'
+    -
+        Name: 'Claude Desktop - Logs and MCP traffic'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Claude\logs\
+        Recursive: true
+        Comment: 'mcp-server-<name>.log holds JSON-RPC tool calls and results'
+    -
+        Name: 'Claude Desktop - Configuration'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: '*.json'
+        Comment: 'claude_desktop_config.json: MCP servers started by the app'
+    -
+        Name: 'Claude Desktop - Embedded Claude Code sessions'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Claude\claude-code-sessions\
+        Recursive: true
+        Comment: 'Agent sessions started from the app'
+    -
+        Name: 'Claude Desktop - Local agent sessions'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Claude\local-agent-mode-sessions\
+        Recursive: true
+        Comment: 'Agent-mode transcripts and metadata'
+    -
+        Name: 'Claude Desktop - Extension settings'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Claude Extensions Settings\
+        Recursive: true
+        Comment: 'Desktop extension (packaged MCP server) settings'
+    -
+        Name: 'Claude Desktop - Extension manifests'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Claude Extensions\
+        Recursive: true
+        FileMask: 'manifest.json'
+        Comment: 'Installed extensions'
+    -
+        Name: 'Claude Desktop - Logs and MCP traffic (MSIX)'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\Packages\Claude_*\LocalCache\Roaming\Claude\logs\
+        Recursive: true
+        Comment: 'mcp-server-<name>.log holds JSON-RPC tool calls and results'
+    -
+        Name: 'Claude Desktop - Configuration (MSIX)'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\Packages\Claude_*\LocalCache\Roaming\Claude\
+        FileMask: '*.json'
+        Comment: 'claude_desktop_config.json: MCP servers started by the app'
+    -
+        Name: 'Claude Desktop - Embedded Claude Code sessions (MSIX)'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\Packages\Claude_*\LocalCache\Roaming\Claude\claude-code-sessions\
+        Recursive: true
+        Comment: 'Agent sessions started from the app'
+    -
+        Name: 'Claude Desktop - Local agent sessions (MSIX)'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\Packages\Claude_*\LocalCache\Roaming\Claude\local-agent-mode-sessions\
+        Recursive: true
+        Comment: 'Agent-mode transcripts and metadata'
+    -
+        Name: 'Claude Desktop - Extension settings (MSIX)'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\Packages\Claude_*\LocalCache\Roaming\Claude\Claude Extensions Settings\
+        Recursive: true
+        Comment: 'Desktop extension (packaged MCP server) settings'
+    -
+        Name: 'Claude Desktop - Extension manifests (MSIX)'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\Packages\Claude_*\LocalCache\Roaming\Claude\Claude Extensions\
+        Recursive: true
+        FileMask: 'manifest.json'
+        Comment: 'Installed extensions'
+    -
+        Name: 'OpenAI Codex - Rollouts'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\sessions\
+        Recursive: true
+        Comment: 'PRIMARY. .jsonl and compressed .jsonl.zst transcripts'
+    -
+        Name: 'OpenAI Codex - Archived rollouts'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\archived_sessions\
+        Recursive: true
+        Comment: 'Archived transcripts'
+    -
+        Name: 'OpenAI Codex - Databases'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\
+        FileMask: '*.sqlite*'
+        Comment: 'state, thread_history, logs, goals, memories, queue. Recent data may exist only in the -wal file'
+    -
+        Name: 'OpenAI Codex - Databases (subfolder)'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\sqlite\
+        Recursive: true
+        Comment: 'Older database location'
+    -
+        Name: 'OpenAI Codex - Root JSONL'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\
+        FileMask: '*.jsonl'
+        Comment: 'history.jsonl (typed prompts), session index'
+    -
+        Name: 'OpenAI Codex - Configuration'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\
+        FileMask: '*.toml'
+        Comment: 'Approval policy, sandbox, trusted projects, MCP servers'
+    -
+        Name: 'OpenAI Codex - Root JSON (no auth)'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\
+        FileMask: regex:(hooks|version|.*import.*|slash_command_usage)\.json
+        Comment: 'Hooks, version, imports. auth.json is in the credentials target'
+    -
+        Name: 'OpenAI Codex - Instructions'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\
+        FileMask: '*.md'
+        Comment: 'AGENTS.md'
+    -
+        Name: 'OpenAI Codex - Install ID'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\
+        FileMask: 'installation_id'
+        Comment: 'Install identifier'
+    -
+        Name: 'OpenAI Codex - Text logs'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\log\
+        Recursive: true
+        Comment: 'TUI and login logs'
+    -
+        Name: 'OpenAI Codex - Shell snapshots'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\shell_snapshots\
+        Recursive: true
+        Comment: 'Environment at session start'
+    -
+        Name: 'OpenAI Codex - Rules'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\rules\
+        Recursive: true
+        Comment: 'Commands allowed without approval'
+    -
+        Name: 'OpenAI Codex - Skills'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\skills\
+        Recursive: true
+        Comment: 'Installed skills'
+    -
+        Name: 'OpenAI Codex - Agents'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\agents\
+        Recursive: true
+        Comment: 'Sub-agents'
+    -
+        Name: 'OpenAI Codex - Prompts'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\prompts\
+        Recursive: true
+        Comment: 'Custom prompts'
+    -
+        Name: 'OpenAI Codex - Memories'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codex\memories\
+        Recursive: true
+        Comment: 'Saved memories'
+    -
+        Name: 'GitHub Copilot CLI - Session state'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.copilot\session-state\
+        Recursive: true
+        Comment: 'PRIMARY. events.jsonl, workspace.yaml, checkpoints, pre-edit snapshots'
+    -
+        Name: 'GitHub Copilot CLI - Session store'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.copilot\
+        FileMask: 'session-store.db*'
+        Comment: 'SQLite index of sessions and turns'
+    -
+        Name: 'GitHub Copilot CLI - Prompt history and config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.copilot\
+        FileMask: '*.json*'
+        Comment: 'Typed prompts, trusted folders, MCP servers, permissions'
+    -
+        Name: 'GitHub Copilot CLI - Prompt history folder'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.copilot\command-history-state\
+        Recursive: true
+        Comment: 'Typed prompts on newer builds'
+    -
+        Name: 'GitHub Copilot CLI - Logs'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.copilot\logs\
+        Recursive: true
+        Comment: 'Per-process logs'
+    -
+        Name: 'GitHub Copilot CLI - Hooks'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.copilot\hooks\
+        Recursive: true
+        Comment: 'Automatic scripts: persistence location'
+    -
+        Name: 'GitHub Copilot CLI - Instructions'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.copilot\
+        FileMask: '*.md'
+        Comment: 'Standing instructions'
+    -
+        Name: 'GitHub Copilot CLI - Agents'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.copilot\agents\
+        Recursive: true
+        Comment: 'Custom agents'
+    -
+        Name: 'GitHub Copilot CLI - Skills'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.copilot\skills\
+        Recursive: true
+        Comment: 'Skills'
+    -
+        Name: 'Editors - Global state database'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\globalStorage\
+        FileMask: 'state.vscdb*'
+        Comment: 'Key-value store. Holds all Cursor conversations. Includes -wal and .backup'
+    -
+        Name: 'Editors - Workspace state database'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\workspaceStorage\*\
+        FileMask: 'state.vscdb*'
+        Comment: 'Per-project conversation list and prompt history'
+    -
+        Name: 'Editors - Workspace map'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\workspaceStorage\*\
+        FileMask: 'workspace.json'
+        Comment: 'Links hashed folder names to project paths'
+    -
+        Name: 'Editors - Copilot Chat sessions'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\workspaceStorage\*\chatSessions\
+        Recursive: true
+        Comment: 'PRIMARY for Copilot Chat'
+    -
+        Name: 'Editors - Copilot Chat edits'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\workspaceStorage\*\chatEditingSessions\
+        Recursive: true
+        Comment: 'File copies from before agent edits'
+    -
+        Name: 'Editors - Chats without a workspace'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\globalStorage\emptyWindowChatSessions\
+        Recursive: true
+        Comment: 'Copilot Chat'
+    -
+        Name: 'Editors - Transferred chats'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\globalStorage\transferredChatSessions\
+        Recursive: true
+        Comment: 'Copilot Chat'
+    -
+        Name: 'Editors - Copilot Chat extension storage'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\globalStorage\github.copilot-chat\
+        Recursive: true
+        FileMask: '*.db*'
+        Comment: 'Session store and traces'
+    -
+        Name: 'Editors - Cline'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\globalStorage\saoudrizwan.claude-dev\
+        Recursive: true
+        Comment: 'PRIMARY for Cline: tasks, settings, MCP, checkpoints'
+    -
+        Name: 'Editors - Roo Code'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\globalStorage\rooveterinaryinc.roo-cline\
+        Recursive: true
+        Comment: 'PRIMARY for Roo Code'
+    -
+        Name: 'Editors - Kilo Code'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\globalStorage\kilocode.kilo-code\
+        Recursive: true
+        Comment: 'PRIMARY for Kilo Code'
+    -
+        Name: 'Editors - Claude Code extension'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\globalStorage\anthropic.claude-code\
+        Recursive: true
+        Comment: 'Extension storage'
+    -
+        Name: 'Editors - Codex extension'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\globalStorage\openai.chatgpt\
+        Recursive: true
+        Comment: 'Extension storage'
+    -
+        Name: 'Editors - Kiro agent'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\globalStorage\kiro.kiroagent\
+        Recursive: true
+        Comment: 'Kiro IDE sessions'
+    -
+        Name: 'Editors - User MCP and settings'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\
+        FileMask: regex:(mcp|settings)\.json
+        Comment: 'MCP servers, auto-approve settings'
+    -
+        Name: 'Editors - Profile MCP and settings'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\profiles\*\
+        FileMask: regex:(mcp|settings)\.json
+        Comment: 'Same, per editor profile'
+    -
+        Name: 'Editors - Local history index'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\*\User\History\
+        Recursive: true
+        FileMask: 'entries.json'
+        Comment: 'When each file was saved and by what source'
+    -
+        Name: 'Editors - Logs - Code'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Code\logs\
+        Recursive: true
+        FileMask: '*.log'
+        Comment: 'Extension host, MCP server and agent logs in local time'
+    -
+        Name: 'Editors - Logs - Code - Insiders'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Code - Insiders\logs\
+        Recursive: true
+        FileMask: '*.log'
+        Comment: 'Extension host, MCP server and agent logs in local time'
+    -
+        Name: 'Editors - Logs - VSCodium'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\VSCodium\logs\
+        Recursive: true
+        FileMask: '*.log'
+        Comment: 'Extension host, MCP server and agent logs in local time'
+    -
+        Name: 'Editors - Logs - Cursor'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Cursor\logs\
+        Recursive: true
+        FileMask: '*.log'
+        Comment: 'Extension host, MCP server and agent logs in local time'
+    -
+        Name: 'Editors - Logs - Windsurf'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Windsurf\logs\
+        Recursive: true
+        FileMask: '*.log'
+        Comment: 'Extension host, MCP server and agent logs in local time'
+    -
+        Name: 'Editors - Logs - Windsurf - Next'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Windsurf - Next\logs\
+        Recursive: true
+        FileMask: '*.log'
+        Comment: 'Extension host, MCP server and agent logs in local time'
+    -
+        Name: 'Editors - Logs - Devin'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Devin\logs\
+        Recursive: true
+        FileMask: '*.log'
+        Comment: 'Extension host, MCP server and agent logs in local time'
+    -
+        Name: 'Editors - Logs - Trae'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Trae\logs\
+        Recursive: true
+        FileMask: '*.log'
+        Comment: 'Extension host, MCP server and agent logs in local time'
+    -
+        Name: 'Editors - Logs - Kiro'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Kiro\logs\
+        Recursive: true
+        FileMask: '*.log'
+        Comment: 'Extension host, MCP server and agent logs in local time'
+    -
+        Name: 'Editors - Logs - Antigravity'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Antigravity\logs\
+        Recursive: true
+        FileMask: '*.log'
+        Comment: 'Extension host, MCP server and agent logs in local time'
+    -
+        Name: 'Editors - Shared storage'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.*-shared\sharedStorage\
+        FileMask: 'state.vscdb*'
+        Comment: 'Newer shared location for recent folders and trust'
+    -
+        Name: 'Editors - Remote server data - vscode-server'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.vscode-server\data\User\
+        Recursive: true
+        Comment: 'When this host is the remote end of an editor session'
+    -
+        Name: 'Editors - Remote server data - cursor-server'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.cursor-server\data\User\
+        Recursive: true
+        Comment: 'When this host is the remote end of an editor session'
+    -
+        Name: 'Editors - Remote server data - windsurf-server'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.windsurf-server\data\User\
+        Recursive: true
+        Comment: 'When this host is the remote end of an editor session'
+    -
+        Name: 'Cursor - Agent transcripts and terminals'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.cursor\projects\
+        Recursive: true
+        FileMask: regex:.+\.(jsonl|json|txt|md|log)
+        Comment: 'Second copy of conversations, terminal output, MCP tool descriptions'
+    -
+        Name: 'Cursor - CLI conversations'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.cursor\chats\
+        Recursive: true
+        Comment: 'cursor-agent store.db files'
+    -
+        Name: 'Cursor - ACP sessions'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.cursor\acp-sessions\
+        Recursive: true
+        Comment: 'Editor-protocol sessions'
+    -
+        Name: 'Cursor - Configuration'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.cursor\
+        FileMask: '*.json'
+        Comment: 'mcp.json, hooks.json, CLI permissions'
+    -
+        Name: 'Cursor - AI code tracking'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.cursor\ai-tracking\
+        Recursive: true
+        Comment: 'AI versus human authorship'
+    -
+        Name: 'Cursor - Hook scripts'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.cursor\hooks\
+        Recursive: true
+        Comment: 'Automatic scripts: persistence location'
+    -
+        Name: 'Cursor - Rules'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.cursor\rules\
+        Recursive: true
+        Comment: 'Rules'
+    -
+        Name: 'Cursor - Skills'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.cursor\skills\
+        Recursive: true
+        Comment: 'Skills'
+    -
+        Name: 'Cursor - Agents'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.cursor\agents\
+        Recursive: true
+        Comment: 'Agents'
+    -
+        Name: 'Cursor - Machine-wide hooks'
+        Category: AIAssistants
+        Path: C:\ProgramData\Cursor\
+        FileMask: 'hooks.json'
+        Comment: 'Administrator hooks'
+    -
+        Name: 'Windsurf and Devin Desktop - Cascade conversations'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codeium\windsurf*\cascade\
+        Recursive: true
+        Comment: 'Encrypted conversations: existence, size, times'
+    -
+        Name: 'Windsurf and Devin Desktop - Implicit trajectories'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codeium\windsurf*\implicit\
+        Recursive: true
+        Comment: 'Encrypted context records'
+    -
+        Name: 'Windsurf and Devin Desktop - Memories'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codeium\windsurf*\memories\
+        Recursive: true
+        Comment: 'Saved memories and global rules'
+    -
+        Name: 'Windsurf and Devin Desktop - Workflows'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codeium\windsurf*\global_workflows\
+        Recursive: true
+        Comment: 'Global workflows'
+    -
+        Name: 'Windsurf and Devin Desktop - Skills'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codeium\windsurf*\skills\
+        Recursive: true
+        Comment: 'Skills'
+    -
+        Name: 'Windsurf and Devin Desktop - Brain'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codeium\windsurf*\brain\
+        Recursive: true
+        Comment: 'Plans and notes'
+    -
+        Name: 'Windsurf and Devin Desktop - MCP and hooks'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codeium\windsurf*\
+        FileMask: regex:(.*\.json|.*\.pb|installation_id)
+        Comment: 'mcp_config.json, hooks.json, user settings'
+    -
+        Name: 'Windsurf and Devin Desktop - Shared MCP config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.codeium\
+        FileMask: regex:(.*\.json|user_settings\.pb)
+        Comment: 'mcp_config.json'
+    -
+        Name: 'Windsurf and Devin Desktop - Devin CLI config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\devin\
+        FileMask: '*.json'
+        Comment: 'MCP servers for Devin Local'
+    -
+        Name: 'Windsurf and Devin Desktop - System hooks (Devin)'
+        Category: AIAssistants
+        Path: C:\ProgramData\Devin\
+        FileMask: 'hooks.json'
+        Comment: 'Administrator hooks'
+    -
+        Name: 'Windsurf and Devin Desktop - System hooks (Windsurf)'
+        Category: AIAssistants
+        Path: C:\ProgramData\Windsurf\
+        FileMask: 'hooks.json'
+        Comment: 'Administrator hooks'
+    -
+        Name: 'Warp - Database'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\warp\*\data\
+        FileMask: 'warp.sqlite*'
+        Comment: 'PRIMARY. Agent prompts, command history with is_agent_executed, saved output, MCP installs'
+    -
+        Name: 'Warp - Database (TUI)'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\warp\*\data\tui\
+        FileMask: 'warp.sqlite*'
+        Comment: 'Separate database for the text interface'
+    -
+        Name: 'Warp - Logs and MCP logs'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\warp\*\data\logs\
+        Recursive: true
+        Comment: 'warp.log and one log per MCP server'
+    -
+        Name: 'Warp - User config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.warp\
+        Recursive: true
+        Comment: 'MCP servers, rules, workflows'
+    -
+        Name: 'Warp - App config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\warp\*\config\
+        Recursive: true
+        Comment: 'Settings and launch configurations'
+    -
+        Name: 'Gemini CLI and Antigravity - Project data'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\tmp\
+        Recursive: true
+        FileMask: regex:(.+\.(jsonl|json|md|txt|log)|shell_history|\.project_root)
+        Comment: 'PRIMARY. Chats, prompt log, checkpoints, shell history'
+    -
+        Name: 'Gemini CLI and Antigravity - Root JSON (no tokens)'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\
+        FileMask: regex:(settings|projects|trustedFolders|mcp-server-enablement|google_accounts|policy_integrity|state)\.json
+        Comment: 'MCP servers, hooks, trusted folders, project map, account'
+    -
+        Name: 'Gemini CLI and Antigravity - Instructions'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\
+        FileMask: '*.md'
+        Comment: 'GEMINI.md'
+    -
+        Name: 'Gemini CLI and Antigravity - Install ID'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\
+        FileMask: 'installation_id'
+        Comment: 'Install identifier'
+    -
+        Name: 'Gemini CLI and Antigravity - Shadow history'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\history\
+        Recursive: true
+        Comment: 'Git copies of files from before edits. Can be large'
+    -
+        Name: 'Gemini CLI and Antigravity - Policies'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\policies\
+        Recursive: true
+        Comment: 'Tools set to always allow'
+    -
+        Name: 'Gemini CLI and Antigravity - Commands'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\commands\
+        Recursive: true
+        Comment: 'Custom commands'
+    -
+        Name: 'Gemini CLI and Antigravity - Extension manifests'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\extensions\
+        Recursive: true
+        FileMask: '*.json'
+        Comment: 'Installed extensions'
+    -
+        Name: 'Gemini CLI and Antigravity - Skills'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\skills\
+        Recursive: true
+        Comment: 'Skills'
+    -
+        Name: 'Gemini CLI and Antigravity - Agents'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\agents\
+        Recursive: true
+        Comment: 'Agents'
+    -
+        Name: 'Gemini CLI and Antigravity - Config folder'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\config\
+        Recursive: true
+        Comment: 'Newer configuration location'
+    -
+        Name: 'Gemini CLI and Antigravity - Antigravity brain'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\antigravity*\brain\
+        Recursive: true
+        Comment: 'Antigravity brain'
+    -
+        Name: 'Gemini CLI and Antigravity - Antigravity conversations'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\antigravity*\conversations\
+        Recursive: true
+        Comment: 'Antigravity conversations'
+    -
+        Name: 'Gemini CLI and Antigravity - Antigravity implicit'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\antigravity*\implicit\
+        Recursive: true
+        Comment: 'Antigravity implicit'
+    -
+        Name: 'Gemini CLI and Antigravity - Antigravity knowledge'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\antigravity*\knowledge\
+        Recursive: true
+        Comment: 'Antigravity knowledge'
+    -
+        Name: 'Gemini CLI and Antigravity - Antigravity MCP'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.gemini\antigravity*\
+        FileMask: '*.json'
+        Comment: 'mcp_config.json'
+    -
+        Name: 'Gemini CLI and Antigravity - System settings'
+        Category: AIAssistants
+        Path: C:\ProgramData\gemini-cli\
+        Recursive: true
+        Comment: 'Enterprise settings and policies'
+    -
+        Name: 'Qwen Code - Projects'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.qwen\projects\
+        Recursive: true
+        Comment: 'PRIMARY. Transcripts and session sidecars'
+    -
+        Name: 'Qwen Code - Temporary project data'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.qwen\tmp\
+        Recursive: true
+        Comment: 'Older chats, shell history, checkpoints, tool output'
+    -
+        Name: 'Qwen Code - Usage'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.qwen\usage\
+        Recursive: true
+        Comment: 'Per-request usage'
+    -
+        Name: 'Qwen Code - Root files'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.qwen\
+        FileMask: regex:(settings\.json|usage_record\.jsonl|installation_id|.+\.md)
+        Comment: 'MCP servers, usage, instructions'
+    -
+        Name: 'Qwen Code - Debug logs'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.qwen\debug\
+        Recursive: true
+        Comment: 'Per-session debug logs'
+    -
+        Name: 'Qwen Code - Extension manifests'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.qwen\extensions\
+        Recursive: true
+        FileMask: '*.json'
+        Comment: 'Installed extensions'
+    -
+        Name: 'Qwen Code - Skills'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.qwen\skills\
+        Recursive: true
+        Comment: 'Skills'
+    -
+        Name: 'Qwen Code - Commands'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.qwen\commands\
+        Recursive: true
+        Comment: 'Commands'
+    -
+        Name: 'Qwen Code - Agents'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.qwen\agents\
+        Recursive: true
+        Comment: 'Agents'
+    -
+        Name: 'Qwen Code - Plans'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.qwen\plans\
+        Recursive: true
+        Comment: 'Plans'
+    -
+        Name: 'Qwen Code - Audits'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.qwen\audits\
+        Recursive: true
+        Comment: 'Audit records'
+    -
+        Name: 'OpenClaw - .openclaw* configuration'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.openclaw*\
+        FileMask: '*.json*'
+        Comment: 'Channels, models, tool policy, MCP servers, older .bak copies'
+    -
+        Name: 'OpenClaw - .openclaw* agents'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.openclaw*\agents\
+        Recursive: true
+        FileMask: regex:.+\.(sqlite.*|jsonl.*|json)
+        Comment: 'PRIMARY. openclaw-agent.sqlite on current builds; JSONL including .deleted and .reset on older ones'
+    -
+        Name: 'OpenClaw - .clawdbot configuration'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.clawdbot\
+        FileMask: '*.json*'
+        Comment: 'Channels, models, tool policy, MCP servers, older .bak copies'
+    -
+        Name: 'OpenClaw - .clawdbot agents'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.clawdbot\agents\
+        Recursive: true
+        FileMask: regex:.+\.(sqlite.*|jsonl.*|json)
+        Comment: 'PRIMARY. openclaw-agent.sqlite on current builds; JSONL including .deleted and .reset on older ones'
+    -
+        Name: 'OpenClaw - .moltbot configuration'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.moltbot\
+        FileMask: '*.json*'
+        Comment: 'Channels, models, tool policy, MCP servers, older .bak copies'
+    -
+        Name: 'OpenClaw - .moltbot agents'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.moltbot\agents\
+        Recursive: true
+        FileMask: regex:.+\.(sqlite.*|jsonl.*|json)
+        Comment: 'PRIMARY. openclaw-agent.sqlite on current builds; JSONL including .deleted and .reset on older ones'
+    -
+        Name: 'OpenClaw - State database'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.openclaw*\state\
+        Recursive: true
+        Comment: 'Audit events, cron jobs, approvals, sub-agents, paired devices'
+    -
+        Name: 'OpenClaw - Logs'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.openclaw*\logs\
+        Recursive: true
+        Comment: 'Gateway log'
+    -
+        Name: 'OpenClaw - Workspace files'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.openclaw*\workspace*\
+        Recursive: true
+        FileMask: '*.md'
+        Comment: 'SOUL.md, MEMORY.md, HEARTBEAT.md and daily memory'
+    -
+        Name: 'OpenClaw - Skills'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.openclaw*\skills\
+        Recursive: true
+        Comment: 'Installed skills'
+    -
+        Name: 'OpenClaw - Memory index'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.openclaw*\memory\
+        Recursive: true
+        Comment: 'Memory databases'
+    -
+        Name: 'OpenClaw - Cron (older builds)'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.openclaw*\cron\
+        Recursive: true
+        Comment: 'Scheduled jobs and run logs'
+    -
+        Name: 'OpenClaw - Sub-agents (older builds)'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.openclaw*\subagents\
+        Recursive: true
+        Comment: 'Delegated runs'
+    -
+        Name: 'OpenClaw - Legacy temp log'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\Temp\openclaw*\
+        Recursive: true
+        FileMask: '*.log'
+        Comment: 'Older builds logged to the temp folder'
+    -
+        Name: 'OpenCode and Kilo CLI - OpenCode database'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.local\share\opencode\
+        FileMask: '*.db*'
+        Comment: 'PRIMARY. Sessions, messages, tool calls'
+    -
+        Name: 'OpenCode and Kilo CLI - OpenCode logs'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.local\share\opencode\log\
+        Recursive: true
+        Comment: 'Application log'
+    -
+        Name: 'OpenCode and Kilo CLI - OpenCode old storage'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.local\share\opencode\storage\
+        Recursive: true
+        Comment: 'JSON storage kept after migration'
+    -
+        Name: 'OpenCode and Kilo CLI - OpenCode state'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.local\state\opencode\
+        Recursive: true
+        Comment: 'Last model, locks'
+    -
+        Name: 'OpenCode and Kilo CLI - OpenCode config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\opencode\
+        FileMask: '*.json*'
+        Comment: 'Providers, MCP servers, permissions'
+    -
+        Name: 'OpenCode and Kilo CLI - OpenCode plugins'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\opencode\plugins\
+        Recursive: true
+        Comment: 'Plugins run code inside the agent'
+    -
+        Name: 'OpenCode and Kilo CLI - OpenCode tools'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\opencode\tools\
+        Recursive: true
+        Comment: 'Tools'
+    -
+        Name: 'OpenCode and Kilo CLI - OpenCode agents'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\opencode\agents\
+        Recursive: true
+        Comment: 'Agents'
+    -
+        Name: 'OpenCode and Kilo CLI - OpenCode commands'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\opencode\commands\
+        Recursive: true
+        Comment: 'Commands'
+    -
+        Name: 'OpenCode and Kilo CLI - OpenCode skills'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\opencode\skills\
+        Recursive: true
+        Comment: 'Skills'
+    -
+        Name: 'OpenCode and Kilo CLI - Kilo database'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.local\share\kilo\
+        FileMask: '*.db*'
+        Comment: 'PRIMARY. Sessions, messages, tool calls'
+    -
+        Name: 'OpenCode and Kilo CLI - Kilo logs'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.local\share\kilo\log\
+        Recursive: true
+        Comment: 'Application log'
+    -
+        Name: 'OpenCode and Kilo CLI - Kilo old storage'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.local\share\kilo\storage\
+        Recursive: true
+        Comment: 'JSON storage kept after migration'
+    -
+        Name: 'OpenCode and Kilo CLI - Kilo state'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.local\state\kilo\
+        Recursive: true
+        Comment: 'Last model, locks'
+    -
+        Name: 'OpenCode and Kilo CLI - Kilo config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\kilo\
+        FileMask: '*.json*'
+        Comment: 'Providers, MCP servers, permissions'
+    -
+        Name: 'OpenCode and Kilo CLI - Kilo plugins'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\kilo\plugins\
+        Recursive: true
+        Comment: 'Plugins run code inside the agent'
+    -
+        Name: 'OpenCode and Kilo CLI - Kilo tools'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\kilo\tools\
+        Recursive: true
+        Comment: 'Tools'
+    -
+        Name: 'OpenCode and Kilo CLI - Kilo agents'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\kilo\agents\
+        Recursive: true
+        Comment: 'Agents'
+    -
+        Name: 'OpenCode and Kilo CLI - Kilo commands'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\kilo\commands\
+        Recursive: true
+        Comment: 'Commands'
+    -
+        Name: 'OpenCode and Kilo CLI - Kilo skills'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\kilo\skills\
+        Recursive: true
+        Comment: 'Skills'
+    -
+        Name: 'OpenCode and Kilo CLI - OpenCode old project storage'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.local\share\opencode\project\
+        Recursive: true
+        Comment: 'Oldest layout'
+    -
+        Name: 'OpenCode and Kilo CLI - OpenCode snapshots'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.local\share\opencode\snapshot\
+        Recursive: true
+        Comment: 'Git snapshots around edits. Can be large'
+    -
+        Name: 'Goose sessions'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Block\goose\data\
+        Recursive: true
+        Comment: 'PRIMARY. sessions.db and older JSONL'
+    -
+        Name: 'Goose config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Block\goose\config\
+        Recursive: true
+        Comment: 'Extensions (MCP), approval mode'
+    -
+        Name: 'Goose state'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Roaming\Block\goose\state\
+        Recursive: true
+        Comment: 'Logs'
+    -
+        Name: 'Goose local'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\Block\goose\
+        Recursive: true
+        Comment: 'Logs and state on some builds'
+    -
+        Name: 'Continue sessions'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.continue\sessions\
+        Recursive: true
+        Comment: 'PRIMARY'
+    -
+        Name: 'Continue events'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.continue\dev_data\
+        Recursive: true
+        Comment: 'Chat, tool and token events'
+    -
+        Name: 'Continue config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.continue\
+        FileMask: regex:(config|permissions)\.(json|yaml|yml|ts)
+        Comment: 'Models, MCP servers'
+    -
+        Name: 'Continue MCP'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.continue\mcpServers\
+        Recursive: true
+        Comment: 'MCP servers'
+    -
+        Name: 'Continue logs'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.continue\logs\
+        Recursive: true
+        Comment: 'Logs'
+    -
+        Name: 'Crush global'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\crush\
+        Recursive: true
+        Comment: 'projects.json lists the folders that hold each crush.db'
+    -
+        Name: 'Crush config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\crush\
+        Recursive: true
+        Comment: 'MCP servers'
+    -
+        Name: 'Aider in profile root'
+        Category: AIAssistants
+        Path: C:\Users\%user%\
+        FileMask: '.aider*'
+        Comment: 'History when started outside a repository'
+    -
+        Name: 'Aider data'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.aider\
+        FileMask: '*.json'
+        Comment: 'Install and analytics records'
+    -
+        Name: 'Cline data folder'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.cline\data\
+        Recursive: true
+        Comment: 'Cline 4.x and CLI tasks, settings, logs'
+    -
+        Name: 'Amp threads'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.local\share\amp\
+        Recursive: true
+        FileMask: regex:.+\.(json|jsonl)
+        Comment: 'Local threads'
+    -
+        Name: 'Amp config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.config\amp\
+        Recursive: true
+        Comment: 'MCP servers, permissions'
+    -
+        Name: 'Kiro home'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.kiro\
+        Recursive: true
+        Comment: 'Sessions, MCP, steering files'
+    -
+        Name: 'Factory Droid sessions'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.factory\sessions\
+        Recursive: true
+        Comment: 'Transcripts'
+    -
+        Name: 'Factory Droid config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.factory\
+        FileMask: regex:(settings|mcp|config|hooks)\.json
+        Comment: 'MCP, hooks'
+    -
+        Name: 'Kimi CLI'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.kimi*\
+        Recursive: true
+        FileMask: '*.jsonl'
+        Comment: 'Wire logs'
+    -
+        Name: 'Kimi CLI config'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.kimi*\
+        FileMask: '*.toml'
+        Comment: 'Configuration'
+    -
+        Name: 'Pi agent'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.pi\agent\sessions\
+        Recursive: true
+        Comment: 'Transcripts'
+    -
+        Name: 'Hermes Agent'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.hermes\
+        FileMask: regex:(state\.db.*|config\.yaml|.+\.json)
+        Comment: 'State database'
+    -
+        Name: 'Zed threads'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\Zed\threads\
+        Recursive: true
+        Comment: 'Agent threads'
+    -
+        Name: 'JetBrains AI and Junie'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\JetBrains\*\aia*\
+        Recursive: true
+        Comment: 'AI Assistant task history'
+    -
+        Name: 'Junie home'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.junie\
+        Recursive: true
+        Comment: 'Junie sessions'
+    -
+        Name: 'Ollama logs'
+        Category: AIAssistants
+        Path: C:\Users\%user%\AppData\Local\Ollama\
+        FileMask: '*.log'
+        Comment: 'API calls with caller IP'
+    -
+        Name: 'Ollama history'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.ollama\
+        FileMask: 'history'
+        Comment: 'Prompts typed in ollama run'
+    -
+        Name: 'Ollama manifests'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.ollama\models\manifests\
+        Recursive: true
+        Comment: 'Installed models'
+    -
+        Name: 'LM Studio chats'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.lmstudio\conversations\
+        Recursive: true
+        Comment: 'Conversations'
+    -
+        Name: 'LM Studio logs'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.lmstudio\server-logs\
+        Recursive: true
+        Comment: 'Server logs'
+    -
+        Name: 'LM Studio MCP'
+        Category: AIAssistants
+        Path: C:\Users\%user%\.lmstudio\
+        FileMask: 'mcp.json'
+        Comment: 'MCP servers'
+
+# Documentation
+# Self-contained: does not depend on the AICodingAgents compound target that ships with current KapeFiles, so it also works on older KAPE installs.
+# Parser: thaki.py parse -i <target destination> -o <case folder>
+#
+# SQLite files are always collected with their -wal and -shm files. Some tools keep nearly all recent data in the -wal.
+# Tokens are kept out of this target where they live in their own file (see Thaki_AICredentials). state.vscdb, openclaw-agent.sqlite and opencode.db can still contain tokens: handle the output as sensitive.
+#
+# Not covered: agents run inside WSL live in the distribution ext4.vhdx. Use the WSL targets that ship with KAPE, or mount the vhdx and point thaki at it.
+# Environment variables can move these folders (CLAUDE_CONFIG_DIR, CODEX_HOME, CODEX_SQLITE_HOME, GEMINI_CLI_HOME, QWEN_HOME, QWEN_RUNTIME_DIR, OPENCLAW_STATE_DIR). Check HKU\<SID>\Environment.
+# The AppData\Roaming\*\User paths match every VS Code fork, including ones not named here.
+# https://github.com/openai/codex , https://github.com/google-gemini/gemini-cli , https://github.com/QwenLM/qwen-code , https://github.com/warpdotdev/warp , https://github.com/openclaw/openclaw , https://github.com/sst/opencode
+# https://docs.devin.ai/desktop/devin-desktop-faq
+# https://modelcontextprotocol.io/docs/tools/debugging
